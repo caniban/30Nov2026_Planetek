@@ -229,7 +229,7 @@ def render_disaster():
     st.markdown(
         """
         <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:0.75rem 1.1rem; margin-bottom:1.2rem; font-size:0.92rem; color:#334155;">
-            🌋 <strong>Research Trajectory:</strong> Starting from the <strong>February 6, 2023 Kahramanmaraş Earthquakes</strong> (M<sub>w</sub> 7.8 & 7.6; 50,000+ lives lost, 84,000+ buildings damaged), this 3-study GeoAI progression moves from
+            🏢 <strong>Research Trajectory:</strong> Starting from the <strong>February 6, 2023 Kahramanmaraş Earthquakes</strong> (M<sub>w</sub> 7.8 & 7.6; 50,000+ lives lost, 84,000+ buildings damaged), this 3-study GeoAI progression moves from
             <strong>rapid patch triage (Study 1)</strong> ➡️ <strong>building-level YOLO localization (Study 2)</strong> ➡️ <strong>a spatially-buffered national building segmentation benchmark (Study 3)</strong>.
         </div>
         """,
@@ -256,17 +256,39 @@ def render_disaster():
     )
 
     st.markdown(
-        """
-        <div class="pipeline-strip">
-            <strong>⚡ Automated Workflow:</strong> &nbsp;
-            🛰️ Maxar VHR Imagery &nbsp;➡️&nbsp;
-            🧱 <strong>Classifier #1 (ResNet-101)</strong>: Urban / Building Filter (99.17% Acc.) &nbsp;➡️&nbsp;
-            🏚️ <strong>Classifier #2 (DenseNet-121)</strong>: Collapse Detection (93.33% Acc.) &nbsp;➡️&nbsp;
-            🗺️ City-Wide Damage Inventory
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+            """
+            <div style="display:flex; flex-direction:column; gap:10px; margin:0.6rem 0 1.4rem 0;">
+                <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-left:5px solid #0B2545; border-radius:8px; padding:0.75rem 1.1rem;">
+                    <div style="font-weight:800; color:#0B2545; font-size:0.95rem;">Step 1 · 🛰️ Maxar VHR Post-Earthquake Imagery</div>
+                    <div style="font-size:0.88rem; color:#334155; margin-top:2px;">
+                        Rather than relying on compute-heavy pixel segmentation or bounding-box labeling, raw VHR satellite imagery is tiled into uniform image patches for rapid, fully automated screening.
+                    </div>
+                </div>
+                <div style="text-align:center; color:#64748B; font-weight:800; line-height:0.6;">⬇️</div>
+                <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-left:5px solid #0D9488; border-radius:8px; padding:0.75rem 1.1rem;">
+                    <div style="font-weight:800; color:#0B2545; font-size:0.95rem;">Step 2 · 🧱 Classifier #1 (ResNet-101) — Urban / Building Filter <span style="color:#0D9488;">(99.17% Acc.)</span></div>
+                    <div style="font-size:0.88rem; color:#334155; margin-top:2px;">
+                        Detects building presence to filter out non-urban land cover, drastically reducing downstream GPU load.
+                    </div>
+                </div>
+                <div style="text-align:center; color:#64748B; font-weight:800; line-height:0.6;">⬇️</div>
+                <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-left:5px solid #0077B6; border-radius:8px; padding:0.75rem 1.1rem;">
+                    <div style="font-weight:800; color:#0B2545; font-size:0.95rem;">Step 3 · 🏚️ Classifier #2 (DenseNet-121) — Collapse Detection <span style="color:#0077B6;">(93.33% Acc.)</span></div>
+                    <div style="font-size:0.88rem; color:#334155; margin-top:2px;">
+                        Categorizes the filtered urban patches into <strong>collapsed</strong> vs. <strong>non-collapsed</strong> scenes with 100% precision on test data.
+                    </div>
+                </div>
+                <div style="text-align:center; color:#64748B; font-weight:800; line-height:0.6;">⬇️</div>
+                <div style="background:#F0F9FF; border:1px solid #BAE6FD; border-left:5px solid #D9534F; border-radius:8px; padding:0.75rem 1.1rem;">
+                    <div style="font-weight:800; color:#0B2545; font-size:0.95rem;">Step 4 · 🗺️ City-Wide Damage Inventory</div>
+                    <div style="font-size:0.88rem; color:#334155; margin-top:2px;">
+                        Delivers rapid, city-wide damage maps across <strong>Antakya</strong> and <strong>Iskenderun</strong> for immediate emergency prioritization.
+                    </div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
     # KPI Cards — Study 1
     k1, k2, k3, k4 = st.columns(4)
@@ -643,8 +665,8 @@ def render_disaster():
         st.markdown(
             """
             <div class="insight-box" style="margin-top:0.5rem;">
-                🔬 <strong>Methodological Distinction (Anti-Leakage):</strong>
-                <em>Massachusetts</em> and <em>SpaceNet-2</em> split randomly (ignoring spatial autocorrelation), while <em>INRIA</em> splits by city (unable to measure intra-fabric generalization). <strong>GeoAI-RESPOND</strong> is the first national dataset guaranteeing a <strong>≥150 m physical buffer</strong> between train/val/test blocks.
+                🔬 <strong>Production-Grade Validation (Anti-Leakage):</strong>
+                Most academic models report ~95% accuracy on paper due to <strong>spatial autocorrelation (data leakage)</strong> from random splits—and then fail in production. By enforcing a <strong>≥150 m physical buffer</strong> between train/val/test blocks, <strong>GeoAI-RESPOND</strong> measures true urban generalization rather than spatial memorization.
             </div>
             """,
             unsafe_allow_html=True,
@@ -724,9 +746,8 @@ def render_disaster():
     st.markdown(
         """
         <div class="eo-takeaway">
-            🛰️ <strong>Operational EO Value — Aligned with Planetek Italia Services:</strong>
-            This three-tier emergency GeoAI architecture directly mirrors operational Earth Observation service delivery (such as <strong>Copernicus EMS Rapid Mapping</strong> and <strong>Rheticus-style continuous monitoring</strong>):
-            <strong>low-compute scene triage</strong> accelerates province-wide situational awareness within hours of VHR acquisition, <strong>geo-referenced YOLO localization</strong> delivers GIS-ready crisis intelligence for civil protection teams, and <strong>spatially-buffered benchmarks (GeoAI-RESPOND)</strong> ensure trustworthy, leakage-free model validation across complex Mediterranean urban fabrics.
+            🛰️ <strong>Operational EO Value — Bandwidth &amp; GPU-Aware Rapid Mapping:</strong>
+            Built for real-world emergency workflows (such as <strong>Copernicus EMS Rapid Mapping</strong>), this two-stage triage architecture (ResNet-101 urban filtering ➡️ DenseNet-121 / YOLOv7 damage detection) acts as an <strong>operational filter that drastically cuts GPU load on bandwidth-constrained emergency acquisitions</strong>—while <strong>GeoAI-RESPOND's ≥150 m buffer</strong> guarantees reliable, leakage-free deployment across complex Mediterranean urban fabrics.
         </div>
         """,
         unsafe_allow_html=True,
@@ -737,16 +758,30 @@ def render_disaster():
 # TAB 2: PALMCITY — 360° PANORAMIC SVI & SEMANTIC SEGMENTATION
 # =========================================================
 def render_palmcity():
-    # Context Banner
-    st.markdown(
-        """
-        <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:0.75rem 1.1rem; margin-bottom:1.2rem; font-size:0.92rem; color:#334155;">
-            🌴 <strong>Project Overview (PalmCity):</strong> A local <strong>360° Panoramic Street View Imagery (SVI)</strong> benchmark collected across <strong>Mersin, Türkiye</strong> (4 central districts, 13 field campaigns) using a <strong>GoPro Max 360</strong> (5760×2880 px).
-            Unlike perspective-only datasets (<em>Cityscapes, BDD100K</em>) or synthetic panoramas (<em>SynPASS</em>), PalmCity captures authentic Mediterranean urban fabrics—spanning <strong>5 urban typologies</strong> and <strong>32 fine-grained semantic classes</strong>—to power street-level urban analytics and digital twins.
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    # Top Executive Framing: Project Overview + Why It Matters for Orbital EO
+    top_c1, top_c2 = st.columns([1, 1.15], gap="medium")
+    with top_c1:
+        st.markdown(
+            """
+            <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-left:5px solid #0B2545; border-radius:8px; padding:0.9rem 1.15rem; height:100%; font-size:0.9rem; color:#334155;">
+                🌴 <strong>Project Overview (PalmCity):</strong><br>
+                A local <strong>360° Panoramic Street View Imagery (SVI)</strong> benchmark collected across <strong>Mersin, Türkiye</strong> (4 central districts, 13 field campaigns) with a <strong>GoPro Max 360</strong> (5760×2880 px), spanning <strong>5 Mediterranean urban typologies</strong> and <strong>32 semantic classes</strong>.
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with top_c2:
+        st.markdown(
+            """
+            <div style="background:#F0F9FF; border:1px solid #BAE6FD; border-left:5px solid #0284C7; border-radius:8px; padding:0.9rem 1.15rem; height:100%; font-size:0.9rem; color:#0F172A;">
+                🌍 <strong>Auxiliary Ground-Truth Layer for Orbital EO &amp; Digital Twins:</strong><br>
+                While 360° street-level imagery is not orbital data itself, it anchors satellite pixels in street-level reality—directly supporting <strong>Urban Heat Island / Land Surface Temperature (LST) regression</strong> and <strong>Urban Digital Twins</strong>. Near-ceiling accuracy on core classes (<strong>Sky: 0.99, Road: 0.94, Building: 0.93, Tree: 0.83</strong>) enables automated micro-environment indices (<em>GVI, SVF, Canyon Ratio</em>) complementing satellite thermal &amp; optical monitoring.
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    st.write("")
 
     # KPI Cards — PalmCity
     p1, p2, p3, p4 = st.columns(4)
@@ -1112,16 +1147,6 @@ def render_palmcity():
     )
     st.plotly_chart(fig_cls, use_container_width=True)
 
-    # Strategic Takeaway — PalmCity as Auxiliary Ground-Truth Layer for EO
-    st.markdown(
-        """
-        <div class="eo-takeaway">
-            🌍 <strong>Auxiliary Ground-Truth Value for Remote Sensing &amp; EO:</strong>
-            While 360° street-level imagery is not orbital Earth Observation itself, within the broader <strong>Remote Sensing &amp; Deep Learning Computer Vision</strong> ecosystem it serves as a high-value <strong>auxiliary layer</strong> that anchors satellite analytics in local ground reality. Achieving near-ceiling accuracy on core structural classes (<strong>Sky: 0.99, Road: 0.94, Building: 0.93, Car: 0.87, Water: 0.87, Tree: 0.83</strong>) enables automated urban micro-environment indices (<em>GVI, SVF, Canyon Ratio</em>) and street-level validation that directly strengthen satellite-based urban monitoring and digital twins.
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
 
 # =========================================================
 # TAB 3: MULTI-BAND SAR WHEAT HEIGHT ESTIMATION (C-BAND & X-BAND)
@@ -1255,7 +1280,7 @@ def render_crop_height():
         """
         <div class="section-header">
             <span class="section-badge">SENSOR STRATEGY &amp; MODEL LIGHTWEIGHTING</span>
-            <h2>📡 Satellite Band Ablations &amp; Plain-Language Feature Selection</h2>
+            <h2>📡 Satellite Band Ablations &amp; Feature Selection</h2>
         </div>
         """,
         unsafe_allow_html=True,
@@ -1423,8 +1448,8 @@ def render_crop_height():
     st.markdown(
         """
         <div class="eo-takeaway">
-            🚀 <strong>Operational EO Strategy — Lightweight Pipelines for Planetek Agricultural Services:</strong>
-            By pruning 39 radar indicators down to <strong>5–14 physically grounded features</strong> (such as <em>IDPDD</em> and dual-pol backscatter), this workflow delivers <strong>faster, lighter, and more generalizable</strong> crop-monitoring models without sacrificing accuracy. Comparing free <strong>Sentinel-1 (C-band)</strong> against commercial <strong>PAZ/TDX (X-band)</strong> directly supports tiered, cloud-ready EO service design—aligned with Planetek's continuous monitoring platforms (e.g., <em>Rheticus</em>) for scalable, all-weather agronomy.
+            🚀 <strong>Commercial SAR Strategy — Tiered, Lightweight Pipelines for Rheticus®-Style Services:</strong>
+            <strong>Free, open Sentinel-1 (C-band)</strong> enables scalable, low-cost regional agricultural monitoring, while <strong>commercial X-band (PAZ / TerraSAR-X)</strong> serves precision-agriculture clients requiring parcel-level detail. Pruning 39 radar predictors down to <strong>5–8 core physical indicators</strong> (especially <em>IDPDD</em> and cross-polarization ratios) creates lightweight, fast, and generalizable SAR pipelines built for continuous, all-weather EO platforms.
         </div>
         """,
         unsafe_allow_html=True,
@@ -1435,28 +1460,27 @@ def render_crop_height():
 # TAB 4: FOUNDATION MODELS & ALPHAEARTH FOR POLSAR CROP MONITORING
 # =========================================================
 def render_foundation():
-    # Context Banner
+    # 1. Executive Context Banner (Objective, Fieldwork & Satellite Data)
     st.markdown(
         """
-        <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:0.75rem 1.1rem; margin-bottom:1.2rem; font-size:0.92rem; color:#334155;">
-            🌾 <strong>Project Overview:</strong> <em>Foundation Models for Crop Monitoring with Sparse Full-Polarimetric RADARSAT-2 Data</em> —
-            a spatially-separated, tile-based rice segmentation benchmark across two Mediterranean/Balkan agricultural sites:
-            <strong>Saedinenie (Bulgaria)</strong> and <strong>Gönen (Türkiye)</strong>.
-            We systematically benchmark <strong>Vision Foundation Models (SAM ViT-B, DINOv2-B)</strong>, <strong>Classic Deep Nets (SegFormer-B3, DeepLabV3+)</strong>, and <strong>Pixel-Based ML (XGBoost, RF, LightGBM, LogReg)</strong> across single-date PolSAR features vs. <strong>AlphaEarth Foundations embeddings</strong>.
+        <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-left:5px solid #0D9488; border-radius:8px; padding:0.9rem 1.2rem; margin-bottom:1.2rem; font-size:0.95rem; color:#0F172A;">
+            🌾 <strong>Study Objective &amp; Cross-Border Fieldwork:</strong>
+            Accurate rice mapping is critical for regional food security and water management, yet cloud cover often limits optical satellites.
+            Using field-verified ground-truth surveys across two distinct agricultural basins—<strong>Saedinenie (Bulgaria)</strong> and <strong>Gönen (Türkiye)</strong>—this benchmark evaluates whether <strong>Vision Foundation Models (SAM ViT-B, DINOv2-B)</strong> and <strong>AlphaEarth Geospatial Embeddings</strong> can outperform traditional radar feature engineering on sparse, single-date full-polarimetric <strong>RADARSAT-2</strong> satellite imagery.
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    # KPI Cards — Tab 4
+    # 2. Executive KPI Cards
     r1, r2, r3, r4 = st.columns(4)
     with r1:
         st.markdown(
             """
             <div class="kpi-card success">
-                <div class="kpi-label">🥇 Overall Leader (AlphaEarth)</div>
-                <div class="kpi-value">94.83% <span style="font-size:0.95rem; color:#64748B;">mIoU</span></div>
-                <div class="kpi-sub"><strong>XGBoost • AlphaEarth-64</strong> (Rice IoU: 92.37% • κ: 0.95)</div>
+                <div class="kpi-label">🥇 Top Rice IoU (Embeddings)</div>
+                <div class="kpi-value">92.37%</div>
+                <div class="kpi-sub"><strong>XGBoost • AlphaEarth-64</strong> (99.99% OA at Saedinenie)</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -1465,9 +1489,9 @@ def render_foundation():
         st.markdown(
             """
             <div class="kpi-card">
-                <div class="kpi-label">📡 Best SAR-Only Model</div>
-                <div class="kpi-value">90.64% <span style="font-size:0.95rem; color:#64748B;">mIoU</span></div>
-                <div class="kpi-sub"><strong>SAM ViT-B • Freeman</strong> (Rice IoU: 86.24% • OA: 96.22%)</div>
+                <div class="kpi-label">📡 Best SAR-Only Rice IoU</div>
+                <div class="kpi-value">86.24%</div>
+                <div class="kpi-sub"><strong>SAM ViT-B • Freeman</strong> (Single-date RADARSAT-2)</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -1476,9 +1500,9 @@ def render_foundation():
         st.markdown(
             """
             <div class="kpi-card navy">
-                <div class="kpi-label">🗺️ Validation Benchmark</div>
-                <div class="kpi-value">392,081 <span style="font-size:0.95rem; color:#64748B;">px</span></div>
-                <div class="kpi-sub">Saedinenie: 299.9K • Gönen: 92.2K (25.34% Rice)</div>
+                <div class="kpi-label">🌍 Cross-Border Ground Truth</div>
+                <div class="kpi-value">2 Sites</div>
+                <div class="kpi-sub">Saedinenie (299.9K px) &amp; Gönen (92.2K px) spatially separated</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -1487,9 +1511,9 @@ def render_foundation():
         st.markdown(
             """
             <div class="kpi-card amber">
-                <div class="kpi-label">⚡ Linear Separability</div>
-                <div class="kpi-value">94.18% <span style="font-size:0.95rem; color:#64748B;">mIoU</span></div>
-                <div class="kpi-sub">Even <strong>Logistic Regression</strong> excels on AlphaEarth-64</div>
+                <div class="kpi-label">⚡ Embedding Efficiency</div>
+                <div class="kpi-value">94.18% <span style="font-size:0.9rem; color:#64748B;">mIoU</span></div>
+                <div class="kpi-sub">Even a simple linear model excels on AlphaEarth-64</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -1498,21 +1522,21 @@ def render_foundation():
     st.write("")
 
     # -----------------------------------------------------
-    # SECTION 4.1: INPUT FEATURE SETS & STUDY SITES
+    # SECTION 4.1: SATELLITE DATA, FIELD SITES & INPUT GUIDE
     # -----------------------------------------------------
     st.markdown(
         """
         <div class="section-header">
-            <span class="section-badge">STUDY SITES &amp; MULTI-MODAL INPUTS</span>
-            <h2>🛰️ Single-Date PolSAR Features vs. AlphaEarth Embeddings (Saedinenie &amp; Gönen)</h2>
+            <span class="section-badge">FIELD CAMPAIGNS &amp; SATELLITE INPUTS</span>
+            <h2>🛰️ Single-Date RADARSAT-2 Radar Features vs. AlphaEarth Embeddings</h2>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
     st.markdown(
-        "Backscatter and polarimetric decompositions (**Freeman** & **H/A/α**) delineate rice parcels clearly, whereas **GLCM texture** blurs parcel boundaries. "
-        "By contrast, **AlphaEarth (PCA-3)** appears smooth and almost cartographic—reflecting its nature as an annual, multi-source geospatial embedding rather than a single-date radar snapshot."
+        "Each site was mapped using a single-date, full-polarimetric **RADARSAT-2** radar acquisition paired with local field-survey parcel labels. "
+        "We compared four traditional radar representations—**Calibrated Backscatter** (signal strength), **Freeman–Durden Decomposition** (surface, double-bounce & volume scattering), **H/A/α (Entropy / Anisotropy / Alpha) Decomposition** (scattering randomness & geometry), and **Gray-Level Co-occurrence Matrix (GLCM) Texture** (local spatial patterns)—against **AlphaEarth Foundations** (annual, multi-source 64-band geospatial embeddings)."
     )
 
     site_c1, site_c2 = st.columns(2, gap="medium")
@@ -1521,7 +1545,7 @@ def render_foundation():
         if img_bg is not None:
             st.image(
                 img_bg,
-                caption="🇧🇬 Saedinenie Site (a–g): (a) SAR intensity; (b) backscatter; (c) Freeman; (d) H/A/α; (e) GLCM; (f) AlphaEarth PCA-3; (g) reference data.",
+                caption="🇧🇬 Saedinenie Site (Bulgaria): Large, regular rice parcels — (a–e) RADARSAT-2 radar & GLCM texture inputs, (f) AlphaEarth (PCA-3), (g) field reference.",
                 use_container_width=True,
             )
         else:
@@ -1531,7 +1555,7 @@ def render_foundation():
         if img_tr is not None:
             st.image(
                 img_tr,
-                caption="🇹🇷 Gönen Site (h–n): (h) SAR intensity; (i) backscatter; (j) Freeman; (k) H/A/α; (l) GLCM; (m) AlphaEarth PCA-3; (n) reference data.",
+                caption="🇹🇷 Gönen Site (Türkiye): Smaller, fragmented parcels — (h–l) RADARSAT-2 radar & GLCM texture inputs, (m) AlphaEarth (PCA-3), (n) field reference.",
                 use_container_width=True,
             )
         else:
@@ -1540,137 +1564,94 @@ def render_foundation():
     st.markdown("---")
 
     # -----------------------------------------------------
-    # SECTION 4.2: BENCHMARK RANKING & CLASSIFIER × INPUT MATRIX
+    # SECTION 4.2: RICE IoU (%) BENCHMARK (SINGLE CLEAN CHART)
     # -----------------------------------------------------
     st.markdown(
         """
         <div class="section-header">
-            <span class="section-badge">QUANTITATIVE BENCHMARK • 42 CONFIGURATIONS</span>
-            <h2>📊 Foundation Models vs. Classic Deep Nets vs. Pixel-Based ML</h2>
+            <span class="section-badge">QUANTITATIVE BENCHMARK • POOLED VALIDATION</span>
+            <h2>📊 Rice Segmentation Performance (Rice IoU %) Across Models &amp; Inputs</h2>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    radarsat_top_data = [
-        (1, "XGBoost (pixel)", "AlphaEarth (64 bands)", "AlphaEarth", 94.83, 92.37, 97.95, 0.95, 99.99, 91.34),
-        (2, "Random Forest (pixel)", "AlphaEarth (64 bands)", "AlphaEarth", 94.64, 92.08, 97.88, 0.94, 99.99, 91.02),
-        (3, "LightGBM (pixel)", "AlphaEarth (64 bands)", "AlphaEarth", 94.55, 91.95, 97.85, 0.94, 99.99, 90.88),
-        (4, "SAM ViT-B (FM)", "AlphaEarth (PCA-3)", "AlphaEarth", 93.80, 90.92, 97.51, 0.94, 99.52, 90.97),
-        (5, "DINOv2-B (FM)", "AlphaEarth (PCA-3)", "AlphaEarth", 93.74, 90.77, 97.51, 0.93, 99.82, 89.99),
-        (6, "DeepLabV3+ (R50)", "AlphaEarth (PCA-3)", "AlphaEarth", 91.85, 88.17, 96.64, 0.91, 98.03, 92.12),
-        (7, "SegFormer-B3", "AlphaEarth (PCA-3)", "AlphaEarth", 90.92, 86.88, 96.22, 0.90, 97.70, 91.39),
-        (8, "SAM ViT-B (FM)", "Freeman decomposition", "SAR Deep / FM", 90.64, 86.24, 96.22, 0.90, 98.36, 89.24),
-        (9, "SAM ViT-B (FM)", "H/A/α decomposition", "SAR Deep / FM", 90.14, 85.41, 96.06, 0.90, 97.32, 91.94),
-        (10, "SAM ViT-B (FM)", "SAR-all (stacked)", "SAR Deep / FM", 89.96, 85.31, 95.90, 0.89, 97.98, 89.13),
-        (11, "SegFormer-B3", "Backscatter", "SAR Deep / FM", 88.49, 83.15, 95.26, 0.88, 96.98, 89.68),
-        (12, "DeepLabV3+ (R50)", "Backscatter", "SAR Deep / FM", 88.07, 82.62, 95.05, 0.87, 97.87, 85.86),
-        (13, "DINOv2-B (FM)", "Freeman decomposition", "SAR Deep / FM", 88.04, 82.42, 95.10, 0.87, 98.06, 85.50),
-        (24, "Random Forest (pixel)", "SAR-all (stacked)", "SAR Pixel ML", 76.58, 67.18, 89.10, 0.73, 92.49, 78.10),
-        (27, "Random Forest (pixel)", "Backscatter", "SAR Pixel ML", 73.09, 62.49, 87.17, 0.68, 91.65, 72.60),
-        (30, "SAM ViT-B (FM)", "GLCM texture", "SAR Deep / FM", 70.86, 58.07, 86.67, 0.65, 85.87, 89.29),
-        (40, "XGBoost (pixel)", "GLCM texture", "SAR Pixel ML", 44.54, 31.56, 64.47, 0.24, 60.63, 76.96),
-    ]
-    df_rs = pd.DataFrame(
-        radarsat_top_data,
-        columns=[
-            "Rank", "Classifier", "Input", "Group", "mIoU (%)",
-            "Rice IoU (%)", "OA (%)", "Kappa", "Saedinenie OA (%)", "Gönen OA (%)",
-        ],
+    st.markdown(
+        "Because validation tiles are dominated by non-rice land (74.66%), **Rice IoU (%)** is the most honest measure of how accurately each setup separates rice fields. "
+        "**AlphaEarth embeddings** lead the entire benchmark (up to **92.37%**), while **SAM ViT-B on Freeman decomposition (86.24%)** proves that Vision Foundation Models dramatically narrow the gap using just a single-date radar image. By contrast, **GLCM texture** blurs parcel edges and drops sharply."
     )
-    df_rs["Label"] = df_rs["Classifier"] + " • " + df_rs["Input"]
 
-    rs_col1, rs_col2 = st.columns([1.2, 1], gap="large")
-    with rs_col1:
-        metric_sel = st.radio(
-            "Select Metric to Compare Key Configurations:",
-            ["mIoU (%)", "Rice IoU (%)"],
-            horizontal=True,
-        )
-        df_rs_plot = df_rs.sort_values(metric_sel, ascending=True)
-        grp_colors = {
-            "AlphaEarth": "#0D9488",
-            "SAR Deep / FM": "#0077B6",
-            "SAR Pixel ML": "#D97706",
-        }
-        fig_rs = px.bar(
-            df_rs_plot,
-            y="Label",
-            x=metric_sel,
-            color="Group",
+    radarsat_rice_data = [
+        ("XGBoost (Pixel) • AlphaEarth-64", "AlphaEarth Embeddings", 92.37),
+        ("Random Forest (Pixel) • AlphaEarth-64", "AlphaEarth Embeddings", 92.08),
+        ("LightGBM (Pixel) • AlphaEarth-64", "AlphaEarth Embeddings", 91.95),
+        ("SAM ViT-B (FM) • AlphaEarth PCA-3", "AlphaEarth Embeddings", 90.92),
+        ("DINOv2-B (FM) • AlphaEarth PCA-3", "AlphaEarth Embeddings", 90.77),
+        ("DeepLabV3+ • AlphaEarth PCA-3", "AlphaEarth Embeddings", 88.17),
+        ("SegFormer-B3 • AlphaEarth PCA-3", "AlphaEarth Embeddings", 86.88),
+        ("SAM ViT-B (FM) • Freeman Decomposition", "SAR Vision FM / Deep Nets", 86.24),
+        ("SAM ViT-B (FM) • H/A/α Decomposition", "SAR Vision FM / Deep Nets", 85.41),
+        ("SAM ViT-B (FM) • SAR-all (Stacked)", "SAR Vision FM / Deep Nets", 85.31),
+        ("SegFormer-B3 • Backscatter", "SAR Vision FM / Deep Nets", 83.15),
+        ("DeepLabV3+ • Backscatter", "SAR Vision FM / Deep Nets", 82.62),
+        ("DINOv2-B (FM) • Freeman Decomposition", "SAR Vision FM / Deep Nets", 82.42),
+        ("Random Forest (Pixel) • SAR-all", "SAR Pixel-Based ML", 67.18),
+        ("Random Forest (Pixel) • Backscatter", "SAR Pixel-Based ML", 62.49),
+        ("SAM ViT-B (FM) • GLCM Texture", "SAR Vision FM / Deep Nets", 58.07),
+        ("XGBoost (Pixel) • GLCM Texture", "SAR Pixel-Based ML", 31.56),
+    ]
+    df_rice = pd.DataFrame(radarsat_rice_data, columns=["Configuration", "Group", "Rice IoU (%)"])
+    df_rice_plot = df_rice.sort_values("Rice IoU (%)", ascending=True)
+
+    fig_rice = px.bar(
+        df_rice_plot,
+        y="Configuration",
+        x="Rice IoU (%)",
+        color="Group",
+        orientation="h",
+        text=df_rice_plot["Rice IoU (%)"].map(lambda v: f"{v:.2f}%"),
+        color_discrete_map={
+            "AlphaEarth Embeddings": "#0D9488",
+            "SAR Vision FM / Deep Nets": "#0077B6",
+            "SAR Pixel-Based ML": "#D97706",
+        },
+        title="Pooled Validation Rice IoU (%) — AlphaEarth Embeddings vs. RADARSAT-2 SAR Models",
+    )
+    fig_rice.update_traces(
+        textposition="outside",
+        textfont=dict(color="#000000", size=12),
+        cliponaxis=False,
+    )
+    fig_rice.update_layout(
+        plot_bgcolor="#FFFFFF",
+        paper_bgcolor="#FFFFFF",
+        font=dict(color="#000000", size=12),
+        height=540,
+        margin=dict(l=15, r=60, t=60, b=35),
+        legend=dict(
             orientation="h",
-            text=df_rs_plot[metric_sel].map(lambda v: f"{v:.2f}%"),
-            color_discrete_map=grp_colors,
-            title=f"Pooled Validation {metric_sel} — AlphaEarth vs. SAR Deep/FM vs. Pixel ML",
-        )
-        fig_rs.update_traces(textposition="outside", textfont=dict(color="#000000", size=10))
-        fig_rs.update_layout(
-            plot_bgcolor="#FFFFFF",
-            paper_bgcolor="#FFFFFF",
-            font=dict(color="#000000"),
-            height=480,
-            margin=dict(l=10, r=45, t=45, b=30),
-            legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="right", x=1, title="", font=dict(color="#000000")),
-            xaxis=dict(
-                range=[25, 104],
-                title=dict(text=metric_sel, font=dict(color="#000000")),
-                tickfont=dict(color="#000000"),
-                showgrid=True,
-                gridcolor="#F1F5F9",
-            ),
-            yaxis=dict(
-                title=dict(text="Configuration", font=dict(color="#000000")),
-                tickfont=dict(color="#000000"),
-            ),
-            title_font=dict(size=13.5, color="#0B2545"),
-        )
-        st.plotly_chart(fig_rs, use_container_width=True)
-
-    with rs_col2:
-        st.markdown("**📋 Highlighted Configurations &amp; Per-Site OA (%)**")
-
-        show_cols = ["Rank", "Classifier", "Input", "mIoU (%)", "Rice IoU (%)", "Saedinenie OA (%)", "Gönen OA (%)"]
-
-        def highlight_ae(row):
-            grp = df_rs.loc[row.name, "Group"]
-            if grp == "AlphaEarth":
-                return ["background-color: #CCFBF1; color: #0B2545"] * len(row)
-            if row["Rank"] == 8:
-                return ["background-color: #E0F2FE; font-weight: 700; color: #0B2545"] * len(row)
-            return [""] * len(row)
-
-        st.dataframe(
-            df_rs[show_cols].style.apply(highlight_ae, axis=1).format(
-                {"mIoU (%)": "{:.2f}", "Rice IoU (%)": "{:.2f}", "Saedinenie OA (%)": "{:.2f}", "Gönen OA (%)": "{:.2f}"}
-            ),
-            use_container_width=True,
-            hide_index=True,
-            height=420,
-        )
-
-    # Matrix & Confusion Matrices Side-by-Side
-    st.markdown("**🖼️ Classifier × Input Matrix &amp; Pooled Confusion Matrices**")
-    mat_c1, mat_c2 = st.columns(2, gap="medium")
-    with mat_c1:
-        img_miou = load_image("pirinc_mIoU.png")
-        if img_miou is not None:
-            st.image(
-                img_miou,
-                caption="📊 Classifier × input matrix of (a) mIoU and (b) rice IoU (%) on validation tiles (both sites pooled). † AlphaEarth used 64 bands for pixel classifiers and PCA-3 for deep models.",
-                use_container_width=True,
-            )
-        else:
-            st.info("Image `pirinc_mIoU.png` not found in workspace.")
-    with mat_c2:
-        img_cm = load_image("pirinc_confmatrixes.png")
-        if img_cm is not None:
-            st.image(
-                img_cm,
-                caption="🧩 Confusion matrices (validation tiles, both sites pooled) of the best configuration per input set: (a) AlphaEarth-64, (b) Freeman, (c) H/A/α, (d) backscatter, (e) GLCM, (f) SAR-all.",
-                use_container_width=True,
-            )
-        else:
-            st.info("Image `pirinc_confmatrixes.png` not found in workspace.")
+            yanchor="bottom",
+            y=1.02,
+            xanchor="left",
+            x=0,
+            title="",
+            font=dict(color="#000000", size=12),
+        ),
+        xaxis=dict(
+            range=[20, 102],
+            title=dict(text="Rice IoU (%)", font=dict(color="#000000", size=13)),
+            tickfont=dict(color="#000000", size=12),
+            showgrid=True,
+            gridcolor="#E2E8F0",
+        ),
+        yaxis=dict(
+            title=dict(text="", font=dict(color="#000000")),
+            tickfont=dict(color="#000000", size=12),
+            automargin=True,
+        ),
+        title_font=dict(size=14.5, color="#0B2545"),
+    )
+    st.plotly_chart(fig_rice, use_container_width=True, config={"displayModeBar": False})
 
     st.markdown("---")
 
@@ -1680,7 +1661,7 @@ def render_foundation():
     st.markdown(
         """
         <div class="section-header">
-            <span class="section-badge">PARCEL-LEVEL SPATIAL DIAGNOSTICS</span>
+            <span class="section-badge">PARCEL-LEVEL SPATIAL VALIDATION</span>
             <h2>🗺️ Predicted Maps &amp; Error Maps Across Both Agricultural Sites</h2>
         </div>
         """,
@@ -1693,7 +1674,7 @@ def render_foundation():
         if img_ebg is not None:
             st.image(
                 img_ebg,
-                caption="🇧🇬 Saedinenie Site: (a) reference data, (b–g) predicted maps, and (h–m) error maps of the best configuration for each input set.",
+                caption="🇧🇬 Saedinenie Site: (a) field reference, (b–g) predicted maps, and (h–m) error maps for the best model per input set.",
                 use_container_width=True,
             )
         else:
@@ -1703,158 +1684,189 @@ def render_foundation():
         if img_etr is not None:
             st.image(
                 img_etr,
-                caption="🇹🇷 Gönen Site: (a) reference data, (b–g) predicted maps, and (h–m) error maps of the best configuration for each input set.",
+                caption="🇹🇷 Gönen Site: (a) field reference, (b–g) predicted maps, and (h–m) error maps for the best model per input set.",
                 use_container_width=True,
             )
         else:
             st.info("Image `pirinc_predict_error_turkiye.png` not found in workspace.")
 
-    # Key Insights
-    st.markdown(
-        """
-        <div class="insight-box">
-            🔍 <strong>Spatial Context vs. Speckle Noise:</strong>
-            On identical single-date SAR inputs, deep segmentation models outperform pixel-based ML by <strong>+15 to +25 mIoU points</strong> (e.g., Backscatter: 87.6–88.5% vs. 72.9–73.1%). Learning whole-parcel geometry suppresses SAR speckle and eliminates the salt-and-pepper commission errors visible in Random Forest maps.
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    # Bridge Takeaway to Tab 5 (AlphaEarth & Embeddings)
-    st.markdown(
-        """
-        <div class="eo-takeaway">
-            🌍 <strong>Bridge to Next Module — Why AlphaEarth &amp; Geospatial Embeddings Change the Game:</strong>
-            All top positions in this benchmark are dominated by <strong>AlphaEarth Foundations embeddings</strong> (up to <strong>94.83% mIoU</strong>, <strong>99.99% OA</strong> at Saedinenie). Remarkably, even a simple linear classifier (Logistic Regression: <strong>94.18% mIoU</strong>) matches heavy vision transformers once data are projected into AlphaEarth's 64-D annual multi-source embedding space—proving that <strong>universal EO representations</strong> drastically lower compute, labeling, and sensor-fusion barriers. ➡️ <em>Explore AlphaEarth Foundations in detail in Tab 5.</em>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-
-# =========================================================
-# TAB 5: ALPHAEARTH FOUNDATIONS & GEOSPATIAL EMBEDDINGS
-# =========================================================
-def render_alphaearth():
-    # Context Banner
-    st.markdown(
-        """
-        <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:0.75rem 1.1rem; margin-bottom:1.2rem; font-size:0.92rem; color:#334155;">
-            🌐 <strong>Next-Generation EO Paradigm — AlphaEarth Foundations (Google DeepMind):</strong>
-            Moving beyond manual feature engineering and single-date snapshots, AlphaEarth acts as a <em>"virtual satellite"</em>—compressing multi-sensor, multi-temporal Earth observation sequences into a standardized, ready-to-use <strong>64-dimensional unit-normalized embedding field</strong> at <strong>10 m</strong> resolution for every land pixel and year.
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    # 3-Concept Taxonomy Strip (Dataset vs Foundation Model vs Embedding Dataset)
-    t_c1, t_c2, t_c3 = st.columns(3, gap="medium")
-    with t_c1:
-        st.markdown(
-            """
-            <div class="kpi-card navy">
-                <div class="kpi-label">1️⃣ EO Dataset</div>
-                <div class="kpi-value" style="font-size:1.25rem;">Raw Observations</div>
-                <div class="kpi-sub">Multi-sensor archives (Sentinel-1/2, Landsat, GEDI, ERA5) used to train models.</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-    with t_c2:
-        st.markdown(
-            """
-            <div class="kpi-card">
-                <div class="kpi-label">2️⃣ Foundation Model</div>
-                <div class="kpi-value" style="font-size:1.25rem;">AlphaEarth (STP)</div>
-                <div class="kpi-sub">Pretrained spatiotemporal neural encoder transferable across diverse mapping tasks.</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-    with t_c3:
-        st.markdown(
-            """
-            <div class="kpi-card success">
-                <div class="kpi-label">3️⃣ Embedding Dataset</div>
-                <div class="kpi-value" style="font-size:1.25rem;">Satellite Embedding V1</div>
-                <div class="kpi-sub">Precomputed 64-D vectors (<code>A00–A63</code>) usable directly without re-running inference.</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-    st.write("")
-
-    # KPI Cards — Technical Specs
-    ae1, ae2, ae3, ae4 = st.columns(4)
-    with ae1:
-        st.markdown(
-            """
-            <div class="kpi-card success">
-                <div class="kpi-label">📐 Embedding Space</div>
-                <div class="kpi-value">64-D <span style="font-size:0.95rem; color:#64748B;">on S⁶³</span></div>
-                <div class="kpi-sub">Bands <code>A00–A63</code> • Unit-normalized (‖z‖₂ ≈ 1)</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-    with ae2:
-        st.markdown(
-            """
-            <div class="kpi-card">
-                <div class="kpi-label">🛰️ Spatial Grid</div>
-                <div class="kpi-value">10 m</div>
-                <div class="kpi-sub">Global terrestrial surfaces &amp; shallow waters</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-    with ae3:
-        st.markdown(
-            """
-            <div class="kpi-card navy">
-                <div class="kpi-label">📅 Temporal Product</div>
-                <div class="kpi-value">Annual</div>
-                <div class="kpi-sub">2017–2024 (GEE) &amp; 2025 (GCS COGs)</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-    with ae4:
-        st.markdown(
-            """
-            <div class="kpi-card amber">
-                <div class="kpi-label">☁️ Cloud Access</div>
-                <div class="kpi-value">GEE / GCS</div>
-                <div class="kpi-sub"><code>GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL</code></div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-    st.write("")
+    st.markdown("---")
 
     # -----------------------------------------------------
-    # SECTION 5.1: CORE MECHANICS & VISUAL ARCHITECTURE
+    # SECTION 4.4: TRADITIONAL FEATURES VS. EO EMBEDDINGS (BUSINESS TAKEAWAY)
     # -----------------------------------------------------
     st.markdown(
         """
         <div class="section-header">
-            <span class="section-badge">REPRESENTATION LEARNING • 64 NUMBERS FOR EVERY PIXEL</span>
-            <h2>🧠 How AlphaEarth Works: Space-Time-Precision (STP) &amp; Teacher–Student Consistency</h2>
+            <span class="section-badge">PARADIGM SHIFT • FROM FEATURE ENGINEERING TO EO EMBEDDINGS</span>
+            <h2>⚖️ Traditional EO Features vs. Geospatial Embeddings: What Changes for Operations?</h2>
         </div>
         """,
         unsafe_allow_html=True,
+    )
+
+    df_emb_vs_trad = pd.DataFrame(
+        [
+            ("Feature generation", "Manually defined or calculated (e.g., Freeman, H/A/α, GLCM)", "Learned automatically by a pretrained foundation model", "Eliminates bespoke preprocessing pipelines"),
+            ("Interpretability", "Often physically interpretable", "Generally latent (learned representation)", "Requires validation & hybrid physical checks"),
+            ("Input", "Spectral bands, radar decompositions, indices, statistics", "Compact 64-D learned representation", "Standardized input across projects"),
+            ("Temporal information", "Must be explicitly engineered across dates", "Learned directly from multi-temporal archives", "Captures full crop phenology automatically"),
+            ("Sensor integration", "Requires explicit multi-sensor co-registration & fusion", "Integrated during large-scale pretraining", "Ready-to-use multi-sensor intelligence"),
+            ("Feature dimensionality", "User-defined (varies per project)", "Model-defined (fixed 64 bands)", "Predictable cloud storage & compute cost"),
+            ("Downstream learning", "RF, XGBoost, Deep Nets, etc.", "RF, XGBoost, Linear Models, Neural Nets", "Lightweight tabular ML matches heavy Vision Transformers"),
+        ],
+        columns=["Characteristic", "Traditional EO Features", "EO Embeddings (AlphaEarth)", "Operational Impact (Planetek)"],
+    )
+    st.dataframe(df_emb_vs_trad, use_container_width=True, hide_index=True, height=285)
+
+    # Bridge Takeaway to Tab 5 (Ground-Truthing, ROI & Cross-Border Transferability)
+    st.markdown(
+        """
+        <div class="eo-takeaway">
+            🌍 <strong>Operational ROI — Why Precomputed Embeddings Beat Heavy GPU Retraining:</strong>
+            Instead of running heavy Vision Transformers from scratch on GPUs for every single-date RADARSAT-2 scene (<strong>SAM ViT-B: 86.24% Rice IoU</strong>), a lightweight <strong>XGBoost on precomputed AlphaEarth-64 embeddings achieves 92.37% Rice IoU</strong>. This radically reduces <strong>GPU compute cost, processing time, and expensive field ground-truthing</strong> while generalizing cleanly across borders (Bulgaria's large fields vs. Türkiye's fragmented parcels).
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+# =========================================================
+# TAB 5: ALPHAEARTH FOUNDATIONS, EO EMBEDDINGS & PLANETEK FIT
+# =========================================================
+def render_alphaearth():
+    # -----------------------------------------------------
+    # 1. PLAIN-LANGUAGE INTRODUCTION: WHAT IS AN EO EMBEDDING?
+    # -----------------------------------------------------
+    st.markdown(
+        """
+        <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-left:6px solid #0B2545; border-radius:8px; padding:1rem 1.3rem; margin-bottom:1.2rem; font-size:0.96rem; color:#0F172A;">
+            🌐 <strong>From Manual Indices to AI-Powered Pixels:</strong>
+            In traditional remote sensing, we represent a location (e.g., a field in <strong>Puglia, Southern Italy</strong>) by manually calculating spectral indices such as <em>NDVI</em> (vegetation) or <em>NDWI</em> (water). Yet two completely different landscapes—like a natural grassland and a wheat field—can share the exact same NDVI on a given date.
+            An <strong>Earth Observation (EO) Embedding</strong> solves this: a pretrained AI model compresses multi-sensor, multi-date observations into a compact numerical signature (e.g., <strong>64 learned numbers</strong>) that captures spatial context, seasonality, and surface structure automatically.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    # 5 Core Concepts Strip (Clean, No-Formula Reference)
+    st.markdown("**🧭 Five Core Concepts in Modern GeoAI**")
+    c1, c2, c3, c4, c5 = st.columns(5, gap="small")
+    concepts = [
+        ("1. Embedding", "A compact numerical fingerprint of a geographic pixel learned by AI."),
+        ("2. Encoder", "The pretrained neural network that converts raw satellite data into embeddings."),
+        ("3. Foundation Model", "A large model pretrained on global EO archives for reuse across many tasks."),
+        ("4. Feature Extraction", "Pulling ready-made embeddings without retraining the heavy neural network."),
+        ("5. Downstream Task", "Using embeddings with simple ML (XGBoost, RF) for mapping or change detection."),
+    ]
+    for col, (title, desc) in zip([c1, c2, c3, c4, c5], concepts):
+        with col:
+            st.markdown(
+                f"""
+                <div style="background:#FFFFFF; border:1px solid #CBD5E1; border-top:4px solid #0077B6; border-radius:8px; padding:0.75rem 0.85rem; height:100%;">
+                    <div style="font-weight:800; font-size:0.88rem; color:#0B2545; margin-bottom:0.25rem;">{title}</div>
+                    <div style="font-size:0.8rem; color:#334155; line-height:1.35;">{desc}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+    st.write("")
+
+    # -----------------------------------------------------
+    # 2. THE EO FOUNDATION MODEL ECOSYSTEM (DATASET vs MODEL vs EMBEDDING PRODUCT)
+    # -----------------------------------------------------
+    st.markdown(
+        """
+        <div class="section-header">
+            <span class="section-badge">THE EO ECOSYSTEM • PRACTICAL DISTINCTION</span>
+            <h2>🗺️ Dataset vs. Foundation Model vs. Ready-Made Embedding Product</h2>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    eco_col1, eco_col2 = st.columns([1.35, 1], gap="large")
+
+    with eco_col1:
+        st.markdown("**📊 Major EO Foundation Models &amp; Embedding Ecosystems**")
+        df_eco = pd.DataFrame(
+            [
+                ("SSL4EO-S12", "Self-supervised pretraining dataset", "Pretraining & representation learning", "No"),
+                ("Prithvi-EO-2.0", "Temporal Masked Autoencoder (ViT)", "Flood, crop & land-cover fine-tuning", "Not primary"),
+                ("SatMAE", "Masked Autoencoder", "Multispectral & temporal learning", "No"),
+                ("CROMA", "Radar–Optical representation learning", "Multimodal SAR + optical tasks", "No"),
+                ("Clay", "Multimodal representation learning", "Geographic transfer & retrieval", "Depends on product"),
+                ("SatlasPretrain", "Supervised pretraining", "Feature extraction & mapping", "No"),
+                ("Major TOM", "Large-scale multimodal ecosystem", "Representation learning & retrieval", "Patch-based"),
+                ("AlphaEarth Foundations", "Geospatial foundation model (DeepMind)", "Global mapping & instant feature extraction", "Yes (10 m global)"),
+            ],
+            columns=["Model / Ecosystem", "Core Approach", "Typical Use", "Ready-Made Pixel Embedding?"],
+        )
+
+        def hl_alphaearth(row):
+            if "AlphaEarth" in row["Model / Ecosystem"]:
+                return ["background-color: #CCFBF1; font-weight: 700; color: #0B2545"] * len(row)
+            return [""] * len(row)
+
+        st.dataframe(df_eco.style.apply(hl_alphaearth, axis=1), use_container_width=True, hide_index=True, height=318)
+
+    with eco_col2:
+        st.markdown("**⚡ Why This Distinction Matters in Operations**")
+        st.markdown(
+            """
+            <div style="background:#FFFBEB; border:1px solid #FDE68A; border-left:5px solid #D97706; border-radius:8px; padding:0.85rem 1rem; margin-bottom:0.8rem; font-size:0.88rem; color:#0F172A;">
+                <strong>Approach 1 — Run the Foundation Model Yourself</strong><br>
+                <em>(Prithvi, SatMAE, CROMA)</em><br>
+                Acquire &amp; cloud-mask imagery ➡️ Configure GPU cluster ➡️ Run heavy encoder inference ➡️ Generate embeddings. Best for custom fine-tuning.
+            </div>
+            <div style="background:#F0FDF4; border:1px solid #BBF7D0; border-left:5px solid #0D9488; border-radius:8px; padding:0.85rem 1rem; margin-bottom:0.8rem; font-size:0.88rem; color:#0F172A;">
+                <strong>Approach 2 — Use a Pre-Generated Embedding Product</strong><br>
+                <em>(AlphaEarth Satellite Embedding V1)</em><br>
+                Inference is already done globally ➡️ Extract 64 numbers per pixel directly from GEE/GCS ➡️ Train a lightweight classifier (XGBoost / RF) in minutes.
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        df_ae_specs = pd.DataFrame(
+            [
+                ("Spatial Resolution", "10 m (global terrestrial & shallow waters)"),
+                ("Embedding Size", "64 learned dimensions (Bands A00–A63)"),
+                ("Temporal Cadence", "Annual (2017–2024 GEE; 2025 GCS COGs)"),
+                ("Earth Engine ID", "GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL"),
+            ],
+            columns=["AlphaEarth Property", "Specification"],
+        )
+        st.dataframe(df_ae_specs, use_container_width=True, hide_index=True, height=168)
+
+    st.markdown("---")
+
+    # -----------------------------------------------------
+    # 3. HOW ALPHAEARTH WORKS (SIMPLE, VISUAL & INTUITIVE)
+    # -----------------------------------------------------
+    st.markdown(
+        """
+        <div class="section-header">
+            <span class="section-badge">HOW IT WORKS • 64 NUMBERS FOR EVERY 10 m PIXEL</span>
+            <h2>🧠 Representing the Earth with 64 Learned Numbers</h2>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.markdown(
+        "Imagine selecting a single 10 m pixel in **Brindisi**. Instead of downloading dozens of cloudy Sentinel-2 and Sentinel-1 scenes, AlphaEarth summarizes that pixel's entire annual behavior into **64 unit-normalized values** (`A00`–`A63`). "
+        "Because every pixel vector has length 1, comparing two locations is as simple as measuring the angle between them (**Cosine Similarity**): values near **1** signal similar land cover or seasonal behavior—enabling instant **geospatial similarity search** across entire regions without manual inspection."
     )
 
     st.markdown(
         """
         <div class="pipeline-strip">
-            <strong>⚡ Spatiotemporal Representation Pipeline:</strong> &nbsp;
-            🛰️ Irregular Multi-Sensor Sequences (Optical, SAR, LiDAR, Climate, Text) &nbsp;➡️&nbsp;
-            🧭 <strong>Space-Time-Precision (STP) Encoder</strong> &nbsp;➡️&nbsp;
-            🤝 <strong>Teacher–Student Consistency</strong> &nbsp;➡️&nbsp;
-            🌐 <strong>64-D Unit Vector</strong> <code>z<sub>p,t</sub> = [A00, …, A63]</code>
+            <strong>⚡ Simple Mental Model:</strong> &nbsp;
+            🛰️ Irregular Multi-Sensor Time Series (Optical + Radar + Climate + Elevation) &nbsp;➡️&nbsp;
+            🧭 <strong>Space-Time-Precision (STP) Encoder</strong> (handles clouds &amp; missing dates) &nbsp;➡️&nbsp;
+            🌐 <strong>64-D Pixel Fingerprint</strong> <code>[A00, …, A63]</code> &nbsp;➡️&nbsp;
+            🤖 Lightweight ML (XGBoost / RF / Linear)
         </div>
         """,
         unsafe_allow_html=True,
@@ -1866,43 +1878,43 @@ def render_alphaearth():
         if img_ae1 is not None:
             st.image(
                 img_ae1,
-                caption="🌐 Global Embedding Field: Mapping any Earth pixel into 64 learned latent axes (A00–A63) normalized onto the unit hypersphere S⁶³.",
+                caption="🌐 Global Embedding Field: Every 10 m pixel on Earth is encoded into 64 latent layers (A00–A63) normalized onto a unit sphere (S⁶³), enabling fast similarity search and lightweight classification.",
                 use_container_width=True,
             )
         else:
-            st.info("Save the Global Embedding Field graphic as `alphaearth_field.jpg` in `/workspaces/30Nov2026_Planetek/`.")
+            st.info("Image `alphaearth_field.jpg` not found in workspace.")
     with ae_img_c2:
         img_ae2 = load_image("alphaearth_gcs.jpg")
         if img_ae2 is not None:
             st.image(
                 img_ae2,
-                caption="☁️ Cloud-Native Delivery: Annual Cloud Optimized GeoTIFFs (COGs) on Google Cloud Storage (signed int8 quantized with de-quantization mapping).",
+                caption="☁️ Cloud-Native Delivery (Google Cloud Storage & Earth Engine): Annual Cloud Optimized GeoTIFFs (COGs) stored as quantized int8 tiles—ready to stream without downloading raw satellite archives.",
                 use_container_width=True,
             )
         else:
-            st.info("Save the GCS bucket graphic as `alphaearth_gcs.jpg` in `/workspaces/30Nov2026_Planetek/`.")
+            st.info("Image `alphaearth_gcs.jpg` not found in workspace.")
 
     st.write("")
 
     # -----------------------------------------------------
-    # SECTION 5.2: INTERACTIVE TECHNICAL DEEP-DIVE
+    # 4. TECHNICAL DEEP-DIVE (CLEARER, SHORTER, SPELLED-OUT)
     # -----------------------------------------------------
     st.markdown(
         """
         <div class="section-header">
             <span class="section-badge">TECHNICAL DEEP-DIVE</span>
-            <h2>🔍 Multimodal Inputs, PCA Comparison &amp; Critical Limitations</h2>
+            <h2>🔍 Multimodal Inputs, PCA Distinction &amp; AlphaEarth Limitations</h2>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
     ae_view = st.radio(
-        "Select Technical Perspective to Inspect:",
+        "Select Perspective:",
         [
             "🛰️ Multimodal Training Sources",
-            "⚖️ PCA vs. AlphaEarth Embeddings",
-            "⚠️ Scientific Limitations & Nuances",
+            "⚖️ Classical PCA vs. AlphaEarth Embeddings",
+            "⚠️ Limitations of AlphaEarth Embeddings",
         ],
         horizontal=True,
     )
@@ -1910,118 +1922,107 @@ def render_alphaearth():
     if "Multimodal" in ae_view:
         df_ae_sources = pd.DataFrame(
             [
-                ("Sentinel-2", "Optical Multispectral", "Surface spectral observations"),
-                ("Landsat 8/9", "Optical & Thermal", "Long-term surface & thermal observations"),
-                ("Sentinel-1", "Radar / SAR", "All-weather surface structure & scattering"),
-                ("PALSAR-2", "L-Band Radar", "Additional canopy & structural radar information"),
-                ("GEDI", "LiDAR-Derived", "Vegetation height & vertical structure supervision"),
-                ("GLO-30", "Elevation (DEM)", "Topographic & terrain context"),
-                ("ERA5-Land", "Climate / Reanalysis", "Environmental & meteorological context"),
-                ("GRACE", "Gravity / Geophysical", "Large-scale hydrological & geophysical context"),
-                ("NLCD", "Land-Cover Labels", "Semantic training supervision"),
-                ("Wikipedia / Geo-Text", "Geolocated Text", "Contrastive semantic supervision"),
+                ("Sentinel-2 & Landsat 8/9", "Optical & Thermal Imagery", "Surface reflectance & seasonal vegetation dynamics"),
+                ("Sentinel-1 & PALSAR-2", "Synthetic Aperture Radar (SAR)", "All-weather surface structure & canopy scattering"),
+                ("GEDI", "Spaceborne LiDAR", "Vertical vegetation height & canopy structure supervision"),
+                ("GLO-30", "Digital Elevation Model (DEM)", "Topography, slope & terrain setting"),
+                ("ERA5-Land & GRACE", "Climate & Gravity Reanalysis", "Broad environmental & hydrological context"),
+                ("NLCD & Geolocated Text", "Land-Cover Labels & Wikipedia", "Semantic & contrastive training supervision"),
             ],
-            columns=["Data Source", "Modality / Type", "Role in AlphaEarth Framework"],
+            columns=["Data Source", "Modality", "Role in AlphaEarth Pretraining"],
         )
-        st.dataframe(df_ae_sources, use_container_width=True, hide_index=True, height=385)
-        st.caption(
-            "Note: Sources contribute via diverse spatial supports, temporal availabilities, and training objectives—not every source is a direct 10 m input at every pixel and year."
-        )
+        st.dataframe(df_ae_sources, use_container_width=True, hide_index=True, height=250)
+        st.caption("Note: Sources contribute through diverse spatial supports and training objectives—not every source is a direct 10 m input at every pixel.")
 
     elif "PCA" in ae_view:
         df_pca_vs = pd.DataFrame(
             [
-                ("Nature", "Statistical dimensionality reduction", "Neural representation learning"),
-                ("Optimization", "Maximizes statistical variance in input data", "Teacher–student consistency & multimodal objectives"),
-                ("Mapping", "Linear combinations of input bands", "Non-linear spatiotemporal latent features"),
-                ("Scope", "Fitted locally to a single dataset", "Pretrained globally on large-scale EO archives"),
-                ("Transferability", "No inherent semantic task awareness", "Designed for sparse-label downstream transfer"),
+                ("Core Method", "Linear statistical variance compression", "Non-linear deep neural representation learning"),
+                ("Scope", "Fitted locally to one dataset at a time", "Pretrained globally across multi-sensor EO archives"),
+                ("Task Readiness", "No semantic awareness of land cover", "Optimized for sparse-label downstream transfer"),
+                ("Physical Meaning", "Linear mix of original bands", "Latent features (A00 ≠ NDVI, but collectively rich)"),
             ],
-            columns=["Dimension", "Classical PCA", "AlphaEarth Foundations (64-D)"],
+            columns=["Dimension", "Principal Component Analysis (PCA)", "AlphaEarth Embeddings (64-D)"],
         )
-        st.dataframe(df_pca_vs, use_container_width=True, hide_index=True, height=225)
-        st.markdown(
-            """
-            <div class="insight-box">
-                💡 <strong>Why 64 Dimensions?</strong> Latent dimensions (<code>A00–A63</code>) do <em>not</em> map 1-to-1 to physical variables (e.g., "A00 = NDVI"). Instead, they balance information capacity, storage efficiency, and downstream usability—allowing lightweight tabular models (<strong>XGBoost, RF, LightGBM, Logistic Regression</strong>) to achieve top-tier accuracy without retraining a Vision Transformer.
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+        st.dataframe(df_pca_vs, use_container_width=True, hide_index=True, height=185)
 
     else:
         df_limits = pd.DataFrame(
             [
+                ("10 m Grid ≠ 10 m Effective Resolution", "Coarser inputs (climate, gravity, DEM) are projected onto a 10 m grid; not every variable has true 10 m precision."),
+                ("Annual Cadence Only", "Summarizes an entire year—cannot replace sub-monthly or rapid-response event monitoring (e.g., earthquakes or flash floods)."),
                 ("Latent Interpretability", "Individual dimensions lack direct physical meaning; feature importance does not directly reveal physical mechanisms."),
-                ("Grid vs. Effective Resolution", "A 10 m output grid does not guarantee that all encoded signals (e.g., climate or gravity) originate at 10 m precision."),
-                ("Annual Cadence", "Summarizes an annual temporal context—not a continuous daily or monthly monitoring stream."),
-                ("Temporal Comparability", "Year-to-year vector shifts can reflect observation availability or sensor artifacts, requiring ground validation."),
-                ("Information Compression", "Subtle task-specific spectral/biochemical signatures may be lost compared to tailored physical indices."),
+                ("Year-to-Year Drift", "Vector differences between years can reflect sensor availability or artifacts, requiring ground-truth validation."),
+                ("Compression Trade-Off", "Subtle biophysical or biochemical targets may still benefit from tailored physical spectral/radar indices."),
             ],
-            columns=["Limitation", "Operational & Scientific Implication"],
+            columns=["Limitation of AlphaEarth Embeddings", "Operational Implication"],
         )
         st.dataframe(df_limits, use_container_width=True, hide_index=True, height=225)
 
     st.markdown("---")
 
     # -----------------------------------------------------
-    # SECTION 5.3: INTERACTIVE STORAGE CALCULATOR & RESEARCH WORKFLOW
+    # 5. CLOUD STORAGE EXAMPLES & HYBRID RESEARCH DESIGN
     # -----------------------------------------------------
     st.markdown(
         """
         <div class="section-header">
-            <span class="section-badge">OPERATIONAL SCALING &amp; SCIENTIFIC METHODOLOGY</span>
-            <h2>⚙️ Cloud Footprint Estimator &amp; Recommended Hybrid EO Workflow</h2>
+            <span class="section-badge">CLOUD SCALING &amp; HYBRID EO METHODOLOGY</span>
+            <h2>⚙️ Storage Footprint Examples &amp; Comparative Modeling Strategy</h2>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    calc_c1, calc_c2 = st.columns([1, 1.25], gap="large")
+    sc_c1, sc_c2 = st.columns([1, 1.35], gap="large")
 
-    with calc_c1:
-        st.markdown("**💾 10 m × 64-Band Storage Footprint Calculator**")
-        area_km2 = st.slider(
-            "Select Study Area Size (km²):",
-            min_value=10,
-            max_value=5000,
-            value=100,
-            step=10,
-        )
-        n_pixels = area_km2 * 10_000  # 1 km² = 10,000 pixels at 10 m
-        raw_f32_mb = (n_pixels * 64 * 4) / 1e6
-        quant_i8_mb = (n_pixels * 64 * 1) / 1e6
-
-        st.markdown(
-            f"""
-            <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:0.9rem 1.1rem; font-size:0.9rem; color:#0F172A;">
-                <div>📍 <strong>Pixels (10 m grid):</strong> {n_pixels:,}</div>
-                <div style="margin-top:6px;">📦 <strong>Uncompressed Float32:</strong> <strong>{raw_f32_mb:,.1f} MB</strong> ({raw_f32_mb/1000:.2f} GB)</div>
-                <div style="margin-top:6px;">🗜️ <strong>GCS Signed Int8 COG (~4× smaller):</strong> <strong>{quant_i8_mb:,.1f} MB</strong> ({quant_i8_mb/1000:.2f} GB)</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-        st.caption("Illustrates why cloud-native access (GEE / GCS COGs) is essential for regional-to-national EO pipelines.")
-
-    with calc_c2:
-        st.markdown("**🔬 Rigorous Comparative EO Research Design (Model A vs. B vs. C)**")
-        df_workflow = pd.DataFrame(
+    with sc_c1:
+        st.markdown("**💾 Why Cloud-Native Delivery Matters (10 m × 64 Bands)**")
+        df_storage = pd.DataFrame(
             [
-                ("Model A — Conventional EO", "Spectral bands, indices (NDVI/NDWI), PolSAR & temporal stats", "Physical interpretability & baseline"),
-                ("Model B — AlphaEarth Only", "64 learned embedding dimensions (A00–A63)", "Rapid sparse-label transfer & low compute"),
-                ("Model C — Hybrid Fusion", "AlphaEarth embeddings + selected physical SAR/optical features", "Best of both worlds under spatial CV"),
+                ("100 km² (City / District)", "1,000,000 px", "~256 MB", "~64 MB"),
+                ("1,000 km² (Province)", "10,000,000 px", "~2.56 GB", "~640 MB"),
+                ("10,000 km² (Region)", "100,000,000 px", "~25.6 GB", "~6.4 GB"),
             ],
-            columns=["Strategy", "Feature Representation", "Scientific Value"],
+            columns=["Study Area", "10 m Pixels", "Raw Float32", "Int8 COG (~4× smaller)"],
         )
-        st.dataframe(df_workflow, use_container_width=True, hide_index=True, height=160)
+        st.dataframe(df_storage, use_container_width=True, hide_index=True, height=150)
+        st.caption("Cloud Optimized GeoTIFFs (COGs) & object storage eliminate downloading raw multi-sensor archives.")
 
-    # Final Vision & Fit Takeaway for Planetek Italia
+    with sc_c2:
+        st.markdown("**🔬 Recommended Scientific &amp; Commercial Evaluation (Model A vs. B vs. C)**")
+        df_wf = pd.DataFrame(
+            [
+                ("Model A · Conventional EO", "Spectral bands, indices & PolSAR stats", "High physical interpretability & event-scale cadence"),
+                ("Model B · AlphaEarth Only", "64-D embeddings (A00–A63) + XGBoost/RF", "Fastest turnaround, minimal GPU & sparse-label transfer"),
+                ("Model C · Hybrid Fusion", "AlphaEarth + selected physical SAR/optical", "Highest accuracy & cross-region generalization"),
+            ],
+            columns=["Strategy", "Input Representation", "Operational Advantage"],
+        )
+
+        def hl_hybrid(row):
+            if "Hybrid" in row["Strategy"]:
+                return ["background-color: #CCFBF1; font-weight: 700; color: #0B2545"] * len(row)
+            if "AlphaEarth" in row["Strategy"]:
+                return ["background-color: #EFF6FF; color: #0B2545"] * len(row)
+            return [""] * len(row)
+
+        st.dataframe(df_wf.style.apply(hl_hybrid, axis=1), use_container_width=True, hide_index=True, height=150)
+
+    # -----------------------------------------------------
+    # 6. STRATEGIC VISION & FIT FOR PLANETEK ITALIA
+    # -----------------------------------------------------
     st.markdown(
         """
-        <div class="eo-takeaway">
-            🚀 <strong>Vision &amp; Fit for Planetek Italia (Bari, 2026):</strong>
-            Across all five modules—from <strong>post-earthquake VHR damage mapping &amp; national building benchmarks</strong> (Tab 1), <strong>360° street-level urban analytics</strong> (Tab 2), and <strong>multi-band SAR crop-height regression</strong> (Tab 3), to <strong>PolSAR foundation-model benchmarks</strong> (Tab 4) and <strong>AlphaEarth geospatial embeddings</strong> (Tab 5)—this research focuses on turning heterogeneous, cloud-scale Earth Observation into <strong>leakage-free, explainable, and operational intelligence</strong>. Combining physical EO rigor with foundation-model embeddings directly supports scalable R&amp;D and next-generation EO services.
+        <div class="eo-takeaway" style="background: linear-gradient(135deg, #F0F9FF 0%, #F0FDF4 100%); border-left: 6px solid #0B2545;">
+            <div style="font-size:1.08rem; font-weight:800; color:#0B2545; margin-bottom:0.5rem;">
+                🚀 Strategic Fit for Planetek Italia — Sovereign Cloud, Speed &amp; Symbiotic AI
+            </div>
+            <ul style="margin:0; padding-left:1.25rem; line-height:1.6;">
+                <li><strong>Sovereign Cloud &amp; 4× Storage Efficiency:</strong> AlphaEarth's 64-D <strong>int8 Cloud Optimized GeoTIFF (COG)</strong> format cuts storage footprint by ~4×—fitting naturally into distributed, sovereign object-storage infrastructures (such as <strong>3.5 PB Cubbit-backed cloud architectures</strong>) while minimizing GPU overhead for platforms like <strong>Rheticus®</strong>.</li>
+                <li><strong>Scalable European Land Services:</strong> Hybrid fusion (precomputed embeddings + physical SAR/VHR) accelerates high-precision service chains such as <strong>IRIDE Soil Sealing</strong> and <strong>Copernicus CLMS Coastal Zone</strong> mapping (730,000 km², 71 LC/LU classes) with significantly less manual labeling.</li>
+                <li><strong>Symbiotic AI (SAI4EO) + Vector Databases:</strong> Large Language Models cannot natively read massive raster GeoTIFFs—but indexing <strong>64-D geospatial embeddings in a Vector Database</strong> lets an EO assistant answer natural-language queries like <em>"Show me newly sealed urban areas around Bari over the last 12 months"</em> in seconds.</li>
+            </ul>
         </div>
         """,
         unsafe_allow_html=True,
@@ -2032,11 +2033,11 @@ def render_alphaearth():
 # 3. PERFORMANCE-AWARE NAVIGATION
 # ---------------------------------------------------------
 PAGES = [
-    "1 · Disaster GeoAI",
-    "2 · PalmCity 360°",
-    "3 · SAR Crop Height",
-    "4 · PolSAR Benchmark",
-    "5 · AlphaEarth",
+    "1 · VHR Damage & Building Maps",
+    "2 · 360° Urban Asset Maps",
+    "3 · SAR Wheat Height Analytics",
+    "4 · PolSAR & FM Rice Mapping",
+    "5 · AlphaEarth & Planetek Fit",
 ]
 page = st.segmented_control("Portfolio module", PAGES, default=PAGES[0], key="portfolio_page")
 
